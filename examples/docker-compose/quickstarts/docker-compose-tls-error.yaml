@@ -1,0 +1,13 @@
+services:
+  heimdall:
+    ports:
+      - "9090:4456"
+    volumes:
+      - ./tls.crt:/etc/secrets/tls.crt
+      # - ./tls-combined.pem:/etc/secrets/tls.crt
+      - ./heimdall-config-tls.yaml:/etc/heimdall/config-tls.yaml:ro
+    command: >
+      serve proxy 
+      -c /etc/heimdall/config-tls.yaml 
+      --insecure-skip-secure-trusted-proxies-enforcement
+      --insecure-skip-egress-tls-enforcement
